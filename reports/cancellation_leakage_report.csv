@@ -1,0 +1,6 @@
+cutoff_date,historical_transactions_before_filter,potentially_cancelled_transactions_excluded,historical_transactions_after_filter,candidate_cancellation_lines
+2010-06-30,192323,218,192105,218
+2010-09-30,279128,367,278761,367
+2010-12-31,382156,208,381948,208
+2011-03-31,373440,241,373199,241
+2011-06-30,365118,235,364883,235

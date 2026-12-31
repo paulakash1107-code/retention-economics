@@ -1,0 +1,6 @@
+cutoff_date,customers,historical_transactions,future_transactions,eligible_customer_count,eligibility_check,historical_date_check,label_check,label_mismatches,prediction_window_complete,duplicate_customer_check,overall_pass
+2010-06-30,2975,192323,83433,2975,True,True,True,0,True,True,True
+2010-09-30,3563,279128,133307,3566,True,True,True,0,True,True,True
+2010-12-31,4233,382156,67570,4233,True,True,True,0,True,True,True
+2011-03-31,4332,373440,76250,4332,True,True,True,0,True,True,True
+2011-06-30,4326,365118,89366,4326,True,True,True,0,True,True,True

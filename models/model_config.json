@@ -1,0 +1,27 @@
+{
+    "features": [
+        "Frequency",
+        "Monetary",
+        "Total_Quantity",
+        "Unique_Products",
+        "Recency",
+        "Average_Order_Value",
+        "Customer_Age_Days",
+        "Orders_Last_30D",
+        "Spend_Last_30D",
+        "Orders_Last_90D",
+        "Spend_Last_90D"
+    ],
+    "target": "churn_90d",
+    "training_cutoffs": [
+        "2010-06-30",
+        "2010-09-30"
+    ],
+    "testing_cutoffs": [
+        "2010-12-31",
+        "2011-03-31",
+        "2011-06-30"
+    ],
+    "model": "L2 Regularised Logistic Regression",
+    "C": 1.0
+}

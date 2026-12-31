@@ -1,0 +1,5 @@
+Exclusion_Reason,Rows_Removed,Revenue_Impact
+Cancelled invoice,19104,-1462050.61
+Missing Customer ID,231039,3101456.18
+Negative price,5,-158676.14
+Negative quantity,3393,0.0

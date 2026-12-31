@@ -1,0 +1,12 @@
+Metric,Value
+Original_Rows,1067371.0
+Exact_Duplicates_Removed,34335.0
+Rows_After_Deduplication,1033036.0
+Clean_Transaction_Rows,779495.0
+Excluded_Rows,253541.0
+Original_Recorded_Revenue,19287250.568
+Deduplicated_Recorded_Revenue,18855533.698
+Clean_Revenue,17374804.268
+Excluded_Revenue,1480729.43
+Revenue_Reconciliation_Difference,0.0
+Unique_Customers,5881.0

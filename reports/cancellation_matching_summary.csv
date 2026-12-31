@@ -1,0 +1,7 @@
+Metric,Count
+Original dataset rows,1067371
+C-prefixed cancellation rows,19494
+Valid cancellation rows,18744
+Unique matches,4820
+Ambiguous matches,1558
+Unmatched cancellations,12366
