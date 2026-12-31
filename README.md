@@ -26,7 +26,7 @@ The central objective is to move beyond churn prediction and evaluate which cust
 
 ## 2. Dataset
 
-**Source:** UCI Online Retail II
+**Source:** [UCI Machine Learning Repository — Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
 
 The dataset contains historical transactions from a UK-based online retail business spanning December 2009 to December 2011.
 
@@ -50,42 +50,42 @@ Obtain it from the UCI Machine Learning Repository and place the Excel file at:
 
 ```text
 RETENTION-ECONOMICS/
-│
-├── app/
-│   └── streamlit_app.py
-│
-├── data/
-│   ├── raw/
-│   └── processed/
-│
-├── models/
-│   ├── logistic_regression_churn.joblib
-│   └── model_config.json
-│
-├── reports/
-│   ├── part_A_methodology.md
-│   ├── part_B_methodology.md
-│   ├── part_C_methodology.md
-│   ├── part_D_methodology.md
-│   └── evaluation and audit reports
-│
-├── src/
-│   ├── data_loader.py
-│   ├── data_audit.py
-│   ├── data_cleaning.py
-│   ├── build_churn_dataset.py
-│   ├── leakage_utils.py
-│   ├── train_churn_model.py
-│   ├── analyze_model_coefficients.py
-│   ├── targeting_simulation.py
-│   └── validation and analysis scripts
-│
-├── tests/
-│   ├── test_leakage.py
-│   └── test_targeting.py
-│
-├── requirements.txt
-└── README.md
+|
+|-- app/
+|   |-- streamlit_app.py
+|
+|-- data/
+|   |-- raw/
+|   |-- processed/
+|
+|-- models/
+|   |-- logistic_regression_churn.joblib
+|   |-- model_config.json
+|
+|-- reports/
+|   |-- part_A_methodology.md
+|   |-- part_B_methodology.md
+|   |-- part_C_methodology.md
+|   |-- part_D_methodology.md
+|   |-- evaluation and audit reports
+|
+|-- src/
+|   |-- data_loader.py
+|   |-- data_audit.py
+|   |-- data_cleaning.py
+|   |-- build_churn_dataset.py
+|   |-- leakage_utils.py
+|   |-- train_churn_model.py
+|   |-- analyze_model_coefficients.py
+|   |-- targeting_simulation.py
+|   |-- validation and analysis scripts
+|
+|-- tests/
+|   |-- test_leakage.py
+|   |-- test_targeting.py
+|
+|-- requirements.txt
+|-- README.md
 ```
 
 ## 4. Methodology
@@ -210,6 +210,34 @@ Under the specified assumptions, expected-value targeting substantially outperfo
 
 These are model-based economic estimates, not experimentally measured campaign profits. The assumed save rate is not a measured causal treatment effect.
 
+### Stretch Analysis
+
+Three additional analyses were conducted to examine model reliability and the stability of the targeting strategy.
+
+**1. Temporal Calibration**
+
+A Platt scaling calibrator was fitted using the September 2010 validation window and evaluated on the three later test windows.
+
+Calibration did not improve out-of-time performance. The overall Brier score increased from 0.1972 before calibration to 0.2061 after calibration. The Expected Calibration Error (ECE), calculated using 10 quantile-based bins, also increased from 0.1458 to 0.1703 after calibration. The original uncalibrated model was therefore retained.
+
+**2. Feature and Temporal Drift**
+
+Population Stability Index (PSI) and Kolmogorov-Smirnov (KS) statistics were used to examine changes in customer behaviour between training and evaluation periods.
+
+Recency showed substantial distribution shifts, with PSI values of 1.254 in December 2010, 0.288 in March 2011 and 0.441 in June 2011. Customer age also showed considerable drift.
+
+The Q4 comparison identified a particularly large shift in recency. These findings highlight the importance of monitoring temporal changes when applying historical customer models.
+
+**3. Profit Uncertainty and Sensitivity**
+
+A customer-level bootstrap with 2,000 iterations was used to estimate uncertainty in campaign profit.
+
+Policy C achieved mean expected profit of £27,945, with a 95% bootstrap confidence interval of £23,903 to £33,344. It produced positive expected profit in all 2,000 iterations.
+
+A sensitivity analysis varied save rate from 5% to 50% and gross margin from 10% to 60%. Policy C remained profitable throughout the tested grid. The break-even boundary was not reached within this range.
+
+These estimates are conditional on the existing model predictions and campaign assumptions. They do not establish the causal effectiveness of a real retention campaign.
+
 ## 5. Interactive Dashboard
 
 The Streamlit application provides an interface for exploring customer retention strategies and campaign economics.
@@ -286,4 +314,4 @@ The raw dataset must be obtained separately from UCI before rerunning the comple
 
 Developed as an independent data science assignment project for the AntBox Data Scientist Internship selection process.
 
-**Focus Areas:** Data Engineering · Temporal Validation · Predictive Modelling · Customer Analytics · Economic Optimisation
+**Focus Areas:** Data Engineering | Temporal Validation | Predictive Modelling | Customer Analytics | Economic Optimisation
