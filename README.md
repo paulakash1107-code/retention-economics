@@ -1,5 +1,8 @@
 # Retention Economics
 
+### Live Application
+
+[Open Retention Economics](https://retentionintelligence.streamlit.app/)
 ### Customer Behaviour, Churn Modelling & Campaign Optimisation
 
 An end-to-end data science project investigating customer purchasing behaviour, predicting 90-day churn and evaluating economically informed retention strategies under constrained campaign budgets.
@@ -315,3 +318,4 @@ The raw dataset must be obtained separately from UCI before rerunning the comple
 Developed as an independent data science assignment project for the AntBox Data Scientist Internship selection process.
 
 **Focus Areas:** Data Engineering | Temporal Validation | Predictive Modelling | Customer Analytics | Economic Optimisation
+
